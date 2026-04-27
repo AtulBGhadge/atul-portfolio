@@ -48,7 +48,7 @@ function AnimatedNumber({
   }, [isVisible, value])
 
   return (
-    <span className="text-gradient">
+    <span className="text-gradient notranslate" translate="no">
       {decimals > 0 ? displayValue.toFixed(decimals) : Math.floor(displayValue)}
       {suffix}
     </span>
