@@ -266,3 +266,26 @@ html {
 section {
   scroll-margin-top: 80px;
 }
+
+/* Hide Google Translate banner and elements */
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-spinner-pos,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.skiptranslate {
+  display: none !important;
+}
