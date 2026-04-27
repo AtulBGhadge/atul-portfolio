@@ -62,18 +62,27 @@ export default function RootLayout({
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
         <Script
-          src="https://cdn.voiceflow.com/widget-next/bundle.mjs"
-          type="text/javascript"
+          id="voiceflow-widget"
           strategy="afterInteractive"
-          onLoad={() => {
-            (window as any).voiceflow.chat.load({
-              verify: { projectID: '69ef23e3c1171f118b4207e5' },
-              url: 'https://general-runtime.voiceflow.com',
-              versionID: 'production',
-              voice: {
-                url: 'https://runtime-api.voiceflow.com',
-              },
-            });
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(d, t) {
+                var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+                v.onload = function() {
+                  window.voiceflow.chat.load({
+                    verify: { projectID: '69ef23e3c1171f118b4207e5' },
+                    url: 'https://general-runtime.voiceflow.com',
+                    versionID: 'production',
+                    voice: {
+                      url: 'https://runtime-api.voiceflow.com'
+                    }
+                  });
+                }
+                v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+                v.type = 'text/javascript';
+                s.parentNode.insertBefore(v, s);
+              })(document, 'script');
+            `,
           }}
         />
       </body>
