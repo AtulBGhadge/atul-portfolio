@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import './globals.css'
 
 const inter = Inter({ 
@@ -60,6 +61,21 @@ export default function RootLayout({
       <body className={`${inter.variable} ${spaceMono.variable} font-sans antialiased bg-[#0a0a0a] text-white`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <Script
+          src="https://cdn.voiceflow.com/widget-next/bundle.mjs"
+          type="text/javascript"
+          strategy="afterInteractive"
+          onLoad={() => {
+            (window as any).voiceflow.chat.load({
+              verify: { projectID: '69ef23e3c1171f118b4207e5' },
+              url: 'https://general-runtime.voiceflow.com',
+              versionID: 'production',
+              voice: {
+                url: 'https://runtime-api.voiceflow.com',
+              },
+            });
+          }}
+        />
       </body>
     </html>
   )
